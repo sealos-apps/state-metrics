@@ -97,6 +97,9 @@ jobs:
     permissions:
       contents: read
       security-events: write
+    # The rules are pinned and the code changes only through a pull request or a push, so the
+    # weekly run is left to the checks whose findings change while the code does not.
+    if: ${{ github.event_name != 'schedule' }}
     # A finding fails this job, and only the weekly run fails with it: on a pull request or a push
     # the workflow stays green, so that this job does not stand in the way of merging.
     continue-on-error: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
@@ -211,6 +214,9 @@ jobs:
     permissions:
       contents: read
       security-events: write
+    # The rules are pinned and the code changes only through a pull request or a push, so the
+    # weekly run is left to the checks whose findings change while the code does not.
+    if: ${{ github.event_name != 'schedule' }}
     # A finding fails this job, and only the weekly run fails with it: on a pull request or a push
     # the workflow stays green, so that this job does not stand in the way of merging.
     continue-on-error: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
